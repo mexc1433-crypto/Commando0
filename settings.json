@@ -1,0 +1,120 @@
+{
+  "MIN_WITHDRAWAL": 15,
+  "DAILY_AD_LIMIT": 50,
+  "REFERRAL_BONUS": 3,
+  "COMBO_GAME_REWARD": 5,
+  "COMBO_GAME_COOLDOWN": 24,
+  "XP_PER_AD": 10,
+  "XP_PER_REFERRAL": 50,
+  "XP_PER_TASK": 20,
+  "XP_PER_GAME_WIN": 30,
+  "LEVELS_XP_REQUIREMENT": [
+    0,
+    100,
+    250,
+    500,
+    1000,
+    2000,
+    4000,
+    8000,
+    16000,
+    32000
+  ],
+  "REQUIRED_CHANNELS": [
+    {
+      "url": "https://t.me/Commando_chat",
+      "title": "جروب المناقشة",
+      "description": "تواصل مع بقية المستخدمين وتفاعل معهم"
+    },
+    {
+      "url": "https://t.me/COMMANDO_CRYPTO",
+      "title": "القناة الرسمية",
+      "description": "أحدث الأخبار والتحديثات"
+    },
+    {
+      "url": "https://t.me/Commandotr",
+      "title": "تدريب التداول",
+      "description": "تعلم التداول وتحليل الأسواق"
+    },
+    {
+      "url": "https://t.me/Commandoforex",
+      "title": "تحليلات فوركس",
+      "description": "تحليلات فنية وتوصيات تداول"
+    }
+  ],
+  "PAYMENT_METHODS": [
+    {
+      "id": "ton",
+      "name": "محفظة TON",
+      "icon": "fas fa-wallet",
+      "category": "digital"
+    },
+    {
+      "id": "binance",
+      "name": "Binance",
+      "icon": "fas fa-exchange-alt",
+      "category": "exchange"
+    },
+    {
+      "id": "bybit",
+      "name": "Bybit",
+      "icon": "fas fa-exchange-alt",
+      "category": "exchange"
+    },
+    {
+      "id": "okx",
+      "name": "OKX",
+      "icon": "fas fa-exchange-alt",
+      "category": "exchange"
+    },
+    {
+      "id": "usdt",
+      "name": "USDT",
+      "icon": "fas fa-coins",
+      "category": "digital"
+    },
+    {
+      "id": "vodafone",
+      "name": "فودافون كاش",
+      "icon": "fas fa-mobile-alt",
+      "category": "local"
+    },
+    {
+      "id": "orange",
+      "name": "أورانج كاش",
+      "icon": "fas fa-mobile-alt",
+      "category": "local"
+    },
+    {
+      "id": "egmoney",
+      "name": "EG Money",
+      "icon": "fas fa-money-bill-wave",
+      "category": "local"
+    },
+    {
+      "id": "userrrr",
+      "name": "أعضاء قناة",
+      "icon": "fas fa-users",
+      "category": "local"
+    }
+  ],
+  "ANTI_FRAUD": {
+    "MAX_REFERRALS_PER_HOUR": 10,
+    "MIN_ACCOUNT_AGE_FOR_WITHDRAWAL": 24
+  },
+  "SECURITY": {
+    "JWT_EXPIRY_MINUTES": 5,
+    "XTOKEN_EXPIRY_MINUTES": 2,
+    "OTP_EXPIRY_MINUTES": 5,
+    "MAX_LOGIN_ATTEMPTS": 5,
+    "SESSION_TIMEOUT_MINUTES": 30,
+    "BACKUP_INTERVAL_HOURS": 2,
+    "MAX_BACKUP_FILES": 10
+  },
+  "ADMIN_ROLES": {
+    "owner": ["all"],
+    "super_admin": ["users", "withdrawals", "tasks", "stats", "settings", "security"],
+    "admin": ["users", "tasks", "stats"],
+    "moderator": ["users", "tasks"]
+  }
+}

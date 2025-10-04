@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COMMANDO Bot - تطبيق الربح من مشاهدة الإعلانات</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    
+    <script src='//libtl.com/sdk.js' data-zone='9800891' data-sdk='show_9800891'></script>
+</head>
+<body>
+    <div id="telegram-check" style="display: none;">
+        <div class="container">
+            <div style="text-align: center; padding: 50px 20px;">
+                <h1 style="color: #ff6b6b; margin-bottom: 20px;">⛔ غير مسموح بالوصول</h1>
+                <p style="font-size: 18px; margin-bottom: 20px;">هذا التطبيق يعمل فقط داخل بوت تليجرام.</p>
+                <p style="color: var(--light-text);">يرجى فتح التطبيق عبر البوت الخاص بنا على تليجرام.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-content">
+        <div class="container">
+            <!-- Home Page -->
+            <div id="home" class="page active">
+                <div class="header">
+                    <h1>COMMANDO</h1>
+                    <p class="subtitle">منصة الربح الأولى من مشاهدة الإعلانات ومشاركة الأصدقاء</p>
+                    <div class="balance-card shine">
+                        <div class="balance-title">رصيدك الحالي</div>
+                        <div class="balance-amount" id="userBalance">0 CMD</div>
+                        <div class="balance-subtitle" id="homeMinWithdrawText">1 CMD = 0.005 USDT | يمكنك السحب عند الوصول إلى 15 CMD</div>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card shine">
+                        <div class="stat-title">المدعوون</div>
+                        <div class="stat-value" id="inviteCount">0</div>
+                    </div>
+                    <div class="stat-card shine">
+                        <div class="stat-title">الإعلانات اليوم</div>
+                        <div class="stat-value" id="adsToday">0/50</div>
+                    </div>
+                    <div class="stat-card shine">
+                        <div class="stat-title">المستوى</div>
+                        <div class="stat-value" id="userLevel">1</div>
+                    </div>
+                    <div class="stat-card shine">
+                        <div class="stat-title">النقاط</div>
+                        <div class="stat-value" id="userPoints">0</div>
+                    </div>
+                </div>
+
+                <!-- شريط تقدم XP -->
+                <div class="xp-progress-container">
+                    <div class="xp-info">
+                        <span id="userXP">0 XP</span>
+                        <span>المستوى <span id="userLevelDisplay">1</span></span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="xpProgress" style="width: 0%;"></div>
+                    </div>
+                    <div class="progress-text" id="xpProgressText">0/100 XP للمستوى 2</div>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card shine" onclick="showPage('tasks')">
+                        <div class="feature-icon">
+                            <svg class="icon-svg" viewBox="0 0 48 48">
+                                <rect x="4" y="4" width="40" height="40" rx="8" class="icon-bg"/>
+                                <rect x="12" y="16" width="24" height="4" rx="2" class="icon-shape"/>
+                                <rect x="12" y="24" width="24" height="4" rx="2" class="icon-shape"/>
+                                <rect x="12" y="32" width="16" height="4" rx="2" class="icon-shape"/>
+                            </svg>
+                        </div>
+                        <div class="feature-title">المهام</div>
+                        <div class="feature-label">قائمة المهام اليومية</div>
+                    </div>
+                    <div class="feature-card shine" onclick="showPage('withdraw')">
+                        <div class="feature-icon">
+                            <svg class="icon-svg" viewBox="0 0 48 48">
+                                <rect x="4" y="4" width="40" height="40" rx="8" class="icon-bg"/>
+                                <rect x="12" y="12" width="24" height="24" rx="4" class="icon-shape"/>
+                                <circle cx="24" cy="24" r="6" class="icon-shape"/>
+                                <rect x="22" y="18" width="4" height="12" class="icon-shape"/>
+                            </svg>
+                        </div>
+                        <div class="feature-title">السحب</div>
+                        <div class="feature-label">سحب الأرباح</div>
+                    </div>
+                    <div class="feature-card shine" onclick="showPage('invite')">
+                        <div class="feature-icon">
+                            <svg class="icon-svg" viewBox="0 0 48 48">
+                                <rect x="4" y="4" width="40" height="40" rx="8" class="icon-bg"/>
+                                <circle cx="24" cy="16" r="4" class="icon-shape"/>
+                                <path d="M12,36 L36,36 C38,36 38,32 36,32 C32,28 28,28 24,28 C20,28 16,28 12,32 C10,32 10,36 12,36 Z" class="icon-shape"/>
+                                <rect x="30" y="14" width="4" height="12" class="icon-shape"/>
+                                <rect x="32" y="16" width="12" height="4" class="icon-shape"/>
+                            </svg>
+                        </div>
+                        <div class="feature-title">دعوة الأصدقاء</div>
+                        <div class="feature-label">اكسب من الدعوة</div>
+                    </div>
+                    <div class="feature-card shine" onclick="showPage('leaderboard')">
+                        <div class="feature-icon">
+                            <svg class="icon-svg" viewBox="0 0 48 48">
+                                <rect x="4" y="4" width="40" height="40" rx="8" class="icon-bg"/>
+                                <polygon points="24,12 30,22 40,24 32,32 34,42 24,36 14,42 16,32 8,24 18,22" class="icon-shape"/>
+                            </svg>
+                        </div>
+                        <div class="feature-title">المتصدرين</div>
+                        <div class="feature-label">ترتيب اللاعبين</div>
+                    </div>
+                    <div class="feature-card shine" onclick="showPage('games')">
+                        <div class="feature-icon">
+                            <svg class="icon-svg" viewBox="0 0 48 48">
+                                <rect x="4" y="4" width="40" height="40" rx="8" class="icon-bg"/>
+                                <circle cx="16" cy="20" r="4" class="icon-shape"/>
+                                <circle cx="32" cy="20" r="4" class="icon-shape"/>
+                                <rect x="16" y="28" width="16" height="4" rx="2" class="icon-shape"/>
+                                <rect x="22" y="24" width="4" height="8" class="icon-shape"/>
+                            </svg>
+                        </div>
+                        <div class="feature-title">الألعاب</div>
+                        <div class="feature-label">العب واربح</div>
+                    </div>
+                    <div class="feature-card shine" onclick="showModal('infoModal')">
+                        <div class="feature-icon">
+                            <svg class="icon-svg" viewBox="0 0 48 48">
+                                <rect x="4" y="4" width="40" height="40" rx="8" class="icon-bg"/>
+                                <circle cx="24" cy="16" r="2" class="icon-shape"/>
+                                <rect x="22" y="22" width="4" height="14" rx="2" class="icon-shape"/>
+                            </svg>
+                        </div>
+                        <div class="feature-title">معلومات</div>
+                        <div class="feature-label">عن التطبيق</div>
+                    </div>
+                    <!-- زر لوحة التحكم - يظهر فقط للمسؤولين -->
+                    <div class="feature-card shine" onclick="openAdminPanel()" id="adminPanelButton" style="display: none;">
+                        <div class="feature-icon">
+                            <svg class="icon-svg" viewBox="0 0 48 48">
+                                <rect x="4" y="4" width="40" height="40" rx="8" class="icon-bg"/>
+                                <rect x="12" y="12" width="24" height="24" rx="4" class="icon-shape"/>
+                                <path d="M24,16 L24,20 M20,18 L28,18 M20,24 L28,24 M20,28 L28,28" class="icon-shape" stroke-width="2" stroke-linecap="round" fill="none"/>
+                            </svg>
+                        </div>
+                        <div class="feature-title">لوحة التحكم</div>
+                        <div class="feature-label">للمسؤولين</div>
+                    </div>
+                </div>
+
+                <div class="feature-highlight">
+                    <div class="feature-highlight-title">🎮 نظام المستويات الجديد!</div>
+                    <div class="feature-highlight-content">
+                        اكتسب نقاط خبرة (XP) من كل نشاط تقوم به وارفع مستواك! كل مستوى جديد يمنحك مكافآت إضافية ويقلل عمولة السحب.
+                    </div>
+                </div>
+
+                <div class="info-box">
+                    <div class="info-box-title">
+                        <svg class="icon-svg-small" viewBox="0 0 24 24">
+                            <rect x="2" y="2" width="20" height="20" rx="4" class="icon-bg"/>
+                            <path d="M12,6 L12,12 M12,16 L12,14" class="icon-shape" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        </svg>
+                        كيف تزيد أرباحك؟
+                    </div>
+                    <div class="info-box-content">
+                        <ul>
+                            <li><strong>مشاهدة الإعلانات:</strong> 0.10 CMD + 10 XP لكل إعلان</li>
+                            <li><strong>دعوة الأصدقاء:</strong> 3 CMD + 50 XP لكل صديق</li>
+                            <li><strong>الفوز في الألعاب:</strong> 5 CMD + 30 XP لكل فوز</li>
+                            <li><strong>إكمال المهام:</strong> مكافآت مختلفة + 20 XP لكل مهمة</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صفحة المهام -->
+            <div id="tasks" class="page">
+                <div class="header">
+                    <h1>المهام اليومية</h1>
+                    <p class="subtitle">أكمل المهام اليومية لزيادة أرباحك ونقاط خبرتك</p>
+                </div>
+
+                <div id="tasksContainer">
+                    <div class="loading-message">
+                        <svg class="loading-spinner" viewBox="0 0 50 50">
+                            <circle cx="25" cy="25" r="20" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linecap="round"/>
+                        </svg>
+                        جاري تحميل المهام...
+                    </div>
+                </div>
+
+                <div class="task-item">
+                    <div class="task-header">
+                        <div class="task-title">
+                            <svg class="icon-svg-small" viewBox="0 0 24 24">
+                                <rect x="2" y="2" width="20" height="20" rx="4" class="icon-bg"/>
+                                <rect x="6" y="8" width="12" height="2" rx="1" class="icon-shape"/>
+                                <rect x="6" y="12" width="12" height="2" rx="1" class="icon-shape"/>
+                                <rect x="6" y="16" width="8" height="2" rx="1" class="icon-shape"/>
+                            </svg>
+                            مشاهدة الإعلانات
+                        </div>
+                        <div class="task-reward">0.10 
+                            <svg class="icon-svg-tiny" viewBox="0 0 16 16">
+                                <circle cx="8" cy="8" r="6" class="coin-icon"/>
+                                <path d="M6,8 L10,8 M8,6 L8,10" class="coin-detail" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+                            </svg>
+                            + 10 
+                            <svg class="icon-svg-tiny" viewBox="0 0 16 16">
+                                <polygon points="8,2 10,6 14,6 11,9 12,14 8,11 4,14 5,9 2,6 6,6" class="star-icon"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="task-description">
+                        شاهد الإعلانات واكسب 0.10 CMD و 10 نقاط خبرة لكل إعلان. يمكنك مشاهدة حتى 50 إعلان يومياً.
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="adsProgress" style="width: 0%;"></div>
+                    </div>
+                    <div class="progress-text" id="adsProgressText">0/50 إعلان</div>
+                    <button class="btn btn-primary" id="watchAdButton" onclick="watchAd()">
+                        <svg class="icon-svg-small" viewBox="0 0 24 24">
+                            <rect x="2" y="2" width="20" height="20" rx="4" class="icon-bg"/>
+                            <polygon points="8,6 18,12 8,18" class="icon-shape"/>
+                        </svg>
+                        مشاهدة إعلان
+                    </button>
+                </div>
+            </div>
+
+            <!-- صفحة الدعوة -->
+            <div id="invite" class="page">
+                <div class="header">
+                    <h1>دعوة الأصدقاء</h1>
+                    <p class="subtitle">ادعُ أصدقائك واكسب <span id="referralBonusText">3 CMD + 50 XP</span> لكل صديق</p>
+                </div>
+
+                <div class="balance-card">
+                    <div class="balance-title">عدد المدعوين</div>
+                    <div class="balance-amount" id="totalInvites">0</div>
+                    <div class="balance-subtitle">كلما دعت المزيد من الأصدقاء، زادت أرباحك ومستواك</div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-label">رابط الدعوة الخاص بك</div>
+                    <div class="form-input" id="inviteLink" style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">
+                        جاري تحميل الرابط...
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" onclick="copyInviteLink()">
+                    <svg class="icon-svg-small" viewBox="0 0 24 24">
+                        <rect x="2" y="2" width="20" height="20" rx="4" class="icon-bg"/>
+                        <rect x="8" y="8" width="8" height="8" rx="1" class="icon-shape"/>
+                        <path d="M8,12 L6,12 L6,18 C6,19 7,20 8,20 L14,20 C15,20 16,19 16,18 L16,12 L14,12" class="icon-shape" stroke-width="1.5" fill="none"/>
+                    </svg>
+                    نسخ الرابط
+                </button>
+
+                <h2 class="section-title" style="margin-top: 40px;">إحالاتك</h2>
+                <div class="info-box">
+                    <div class="info-box-content">
+                        <p>هذه قائمة بجميع المستخدمين الذين انضموا عبر رابط الدعوة الخاص بك.</p>
+                        <div id="referralsList" style="margin-top: 15px; max-height: 300px; overflow-y: auto;">
+                            <div style="text-align: center; color: var(--light-text); padding: 20px;">جارٍ تحميل قائمة الإحالات...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="animation-container">
+                    <div class="animated-icon">
+                        <svg class="icon-svg-large" viewBox="0 0 64 64">
+                            <rect x="4" y="4" width="56" height="56" rx="12" class="icon-bg"/>
+                            <circle cx="20" cy="24" r="4" class="icon-shape"/>
+                            <circle cx="44" cy="24" r="4" class="icon-shape"/>
+                            <path d="M12,48 L52,48 C54,48 54,44 52,44 C48,40 44,40 40,40 C36,40 32,40 28,44 C26,44 26,48 28,48 Z" class="icon-shape"/>
+                            <rect x="38" y="22" width="4" height="12" class="icon-shape"/>
+                            <rect x="40" y="24" width="12" height="4" class="icon-shape"/>
+                        </svg>
+                    </div>
+                    <p>ابدأ بدعوة أصدقائك الآن واشاهد أرباحك ومستواك ينموان</p>
+                </div>
+            </div>
+
+            <!-- صفحة السحب -->
+            <div id="withdraw" class="page">
+                <div class="header">
+                    <h1>سحب الأرباح</h1>
+                    <p class="subtitle">اسحب أرباحك إلى محفظتك</p>
+                </div>
+
+                <div class="balance-card">
+                    <div class="balance-title">رصيدك المتاح للسحب</div>
+                    <div class="balance-amount" id="withdrawBalance">0 CMD</div>
+                    <div id="withdrawMinWithdrawText" class="balance-subtitle">الحد الأدنى للسحب هو 15 CMD (0.15 USDT)</div>
+                </div>
+
+                <h2 class="section-title">اختر طريقة السحب</h2>
+
+                <div class="withdraw-methods-grid" id="withdrawMethods">
+                    <div style="text-align: center; color: var(--light-text); padding: 20px;">جارٍ تحميل وسائل الدفع...</div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-label" id="withdrawDetailsLabel">رقم المحفظة</div>
+                    <input type="text" class="form-input" id="withdrawAddress" placeholder="أدخل رقم المحفظة">
+                </div>
+
+                <div class="form-group">
+                    <div class="form-label">المبلغ المطلوب سحبه (CMD)</div>
+                    <input type="number" class="form-input" id="withdrawAmount" placeholder="أدخل المبلغ" step="0.005">
+                    <div class="balance-subtitle" id="usdtEquivalent">0.00 USDT</div>
+                </div>
+
+                <button class="btn btn-primary" onclick="processWithdrawal()">
+                    <svg class="icon-svg-small" viewBox="0 0 24 24">
+                        <rect x="2" y="2" width="20" height="20" rx="4" class="icon-bg"/>
+                        <path d="M12,6 L12,16 M8,12 L12,16 L16,12" class="icon-shape" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                    </svg>
+                    تأكيد السحب
+                </button>
+
+                <div class="info-box" style="margin-top: 30px;">
+                    <div class="info-box-title">
+                        <svg class="icon-svg-small" viewBox="0 0 24 24">
+                            <rect x="2" y="2" width="20" height="20" rx="4" class="icon-bg"/>
+                            <circle cx="12" cy="8" r="1" class="icon-shape"/>
+                            <rect x="11" y="11" width="2" height="7" rx="1" class="icon-shape"/>
+                        </svg>
+                        ملاحظات هامة
+                    </div>
+                    <div class="info-box-content">
+                        <ul>
+                            <li>الحد الأدنى للسحب: <span id="minWithdrawalDisplay">15</span> CMD</li>
+                            <li>مدة معالجة الطلب: 24-48 ساعة</li>
+                            <li>يجب أن يكون عمر حسابك أكثر من 24 ساعة للسحب</li>
+                            <li>عمولة السحب تقل مع زيادة المستوى</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- صفحة المتصدرين -->
+            <div id="leaderboard" class="page">
+                <div class="header">
+                    <h1>المتصدرين</h1>
+                    <p class="subtitle">أفضل اللاعبين حسب الأرباح والمستوى</p>
+                </div>
+
+                <div class="top-three" id="topThree">
+                    <div style="text-align: center; color: var(--light-text); padding: 20px;">جاري تحميل المتصدرين...</div>
+                </div>
+
+                <h2 class="section-title">قائمة المتصدرين</h2>
+
+                <div id="leaderboardList">
+                    <div style="text-align: center; color: var(--light-text); padding: 20px;">جاري تحميل القائمة...</div>
+                </div>
+
+                <div class="animation-container">
+                    <div class="animated-icon">
+                        <svg class="icon-svg-large" viewBox="0 0 64 64">
+                            <rect x="4" y="4" width="56" height="56" rx="12" class="icon-bg"/>
+                            <polygon points="32,12 38,22 48,24 40,32 42,42 32,36 22,42 24,32 16,24 26,22" class="icon-shape"/>
+                        </svg>
+                    </div>
+                    <p>استمر في العمل لترى اسمك في قائمة المتصدرين</p>
+                </div>
+            </div>
+
+            <!-- صفحة الألعاب -->
+            <div id="games" class="page">
+                <div class="header">
+                    <h1>لعبة الكومبو</h1>
+                    <p class="subtitle">اجمع الصور الصحيحة واربح <span id="gameRewardText">5 CMD + 30 XP</span>!</p>
+                </div>
+
+                <div id="game-main-page">
+                    <div class="info-box">
+                        <div class="info-box-title">
+                            <svg class="icon-svg-small" viewBox="0 0 24 24">
+                                <rect x="2" y="2" width="20" height="20" rx="4" class="icon-bg"/>
+                                <circle cx="8" cy="10" r="2" class="icon-shape"/>
+                                <circle cx="16" cy="10" r="2" class="icon-shape"/>
+                                <rect x="8" y="14" width="8" height="2" rx="1" class="icon-shape"/>
+                                <rect x="11" y="12" width="2" height="4" class="icon-shape"/>
+                            </svg>
+                            طريقة اللعب
+                        </div>
+                        <div class="info-box-content">
+                            <p><strong>الهدف:</strong> اختيار 3 صور صحيحة من المجموعات الخمس</p>
+                            <p><strong>المكافأة:</strong> <span id="gameRewardDisplay">5 CMD + 30 XP</span> لكل فوز</p>
+                            <p><strong>الوقت:</strong> يمكنك اللعب مرة واحدة كل <span id="gameCooldownDisplay">24</span> ساعة</p>
+                            <p><strong>الصور الصحيحة:</strong> يجب أن تكون الصور المختارة مطابقة للصور الصحيحة</p>
+                        </div>
+                    </div>
+
+                    <div id="game-time-message" class="info-message" style="display: none;"></div>
+
+                    <button id="game-play-button" class="btn btn-primary" onclick="startComboGame()">
+                        <svg class="icon-svg-small" viewBox="0 0 24 24">
+                            <rect x="2" y="2" width="20" height="20" rx="4" class="icon-bg"/>
+                            <polygon points="8,6 18,12 8,18" class="icon-shape"/>
+                        </svg>
+                        ابدأ اللعب
+                    </button>
+
+                    <div class="game-stats" style="margin-top: 20px; text-align: center;">
+                        <div class="stat-card" style="display: inline-block; margin: 10px;">
+                            <div class="stat-title">نتيجتك</div>
+                            <div class="stat-value" id="game-score">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="game-page" style="display: none;">
+                    <button class="game-back-btn" onclick="goBackFromGame()">
+                        <svg class="icon-svg-small" viewBox="0 0 24 24">
+                            <rect x="2" y="2" width="20" height="20" rx="4" class="icon-bg"/>
+                            <polygon points="16,6 10,12 16,18" class="icon-shape"/>
+                        </svg>
+                    </button>
+
+                    <div id="game-result-message" class="game-result-message" style="display: none;"></div>
+
+                    <div class="game-instruction">
+                        <p>اختر 3 صور صحيحة من الصناديق أدناه:</p>
+                    </div>
+
+                    <div class="game-boxes-container">
+                        <div id="game-chosen1" class="game-box">1</div>
+                        <div id="game-chosen2" class="game-box">2</div>
+                        <div id="game-chosen3" class="game-box">3</div>
+                    </div>
+
+                    <div class="game-button-bar">
+                        <button class="game-btn" onclick="showGameContent(1)">المجموعة 1</button>
+                        <button class="game-btn" onclick="showGameContent(2)">المجموعة 2</button>
+                        <button class="game-btn" onclick="showGameContent(3)">المجموعة 3</button>
+                        <button class="game-btn" onclick="showGameContent(4)">المجموعة 4</button>
+                        <button class="game-btn" onclick="showGameContent(5)">المجموعة 5</button>
+                    </div>
+
+                    <div id="game-content-container">
+                        <div id="game-content1" class="game-content-box"></div>
+                        <div id="game-content2" class="game-content-box"></div>
+                        <div id="game-content3" class="game-content-box"></div>
+                        <div id="game-content4" class="game-content-box"></div>
+                        <div id="game-content5" class="game-content-box"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <div class="bottom-nav" id="BottomNavigation">
+            <div class="nav-container">
+                <div class="nav-item active" onclick="showPage('home')">
+                    <div class="nav-icon">
+                        <svg class="nav-svg" viewBox="0 0 24 24">
+                            <rect x="2" y="2" width="20" height="20" rx="4" class="nav-bg"/>
+                            <path d="M12,4 L4,10 L4,20 L10,20 L10,14 L14,14 L14,20 L20,20 L20,10 Z" class="nav-shape" fill="none" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <div class="nav-label">الرئيسية</div>
+                </div>
+                <div class="nav-item" onclick="showPage('tasks')">
+                    <div class="nav-icon">
+                        <svg class="nav-svg" viewBox="0 0 24 24">
+                            <rect x="2" y="2" width="20" height="20" rx="4" class="nav-bg"/>
+                            <rect x="6" y="8" width="12" height="2" rx="1" class="nav-shape"/>
+                            <rect x="6" y="12" width="12" height="2" rx="1" class="nav-shape"/>
+                            <rect x="6" y="16" width="8" height="2" rx="1" class="nav-shape"/>
+                        </svg>
+                    </div>
+                    <div class="nav-label">المهام</div>
+                </div>
+                <div class="nav-item" onclick="showPage('invite')">
+                    <div class="nav-icon">
+                        <svg class="nav-svg" viewBox="0 0 24 24">
+                            <rect x="2" y="2" width="20" height="20" rx="4" class="nav-bg"/>
+                            <circle cx="12" cy="8" r="2" class="nav-shape"/>
+                            <path d="M6,18 L18,18 C19,18 19,16 18,16 C16,14 14,14 12,14 C10,14 8,14 6,16 C5,16 5,18 6,18 Z" class="nav-shape"/>
+                            <rect x="15" y="7" width="2" height="6" class="nav-shape"/>
+                            <rect x="16" y="8" width="6" height="2" class="nav-shape"/>
+                        </svg>
+                    </div>
+                    <div class="nav-label">الدعوة</div>
+                </div>
+                <div class="nav-item" onclick="showPage('withdraw')">
+                    <div class="nav-icon">
+                        <svg class="nav-svg" viewBox="0 0 24 24">
+                            <rect x="2" y="2" width="20" height="20" rx="4" class="nav-bg"/>
+                            <rect x="6" y="6" width="12" height="12" rx="2" class="nav-shape"/>
+                            <circle cx="12" cy="12" r="3" class="nav-shape"/>
+                            <rect x="11" y="9" width="2" height="6" class="nav-shape"/>
+                        </svg>
+                    </div>
+                    <div class="nav-label">السحب</div>
+                </div>
+                <div class="nav-item" onclick="showPage('games')">
+                    <div class="nav-icon">
+                        <svg class="nav-svg" viewBox="0 0 24 24">
+                            <rect x="2" y="2" width="20" height="20" rx="4" class="nav-bg"/>
+                            <circle cx="8" cy="10" r="2" class="nav-shape"/>
+                            <circle cx="16" cy="10" r="2" class="nav-shape"/>
+                            <rect x="8" y="14" width="8" height="2" rx="1" class="nav-shape"/>
+                            <rect x="11" y="12" width="2" height="4" class="nav-shape"/>
+                        </svg>
+                    </div>
+                    <div class="nav-label">الألعاب</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modals -->
+        <div id="infoModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div class="modal-close" onclick="closeModal('infoModal')">
+                        <svg class="icon-svg-small" viewBox="0 0 24 24">
+                            <rect x="2" y="2" width="20" height="20" rx="4" class="icon-bg"/>
+                            <path d="M8,8 L16,16 M8,16 L16,8" class="icon-shape" stroke-width="2" stroke-linecap="round" fill="none"/>
+                        </svg>
+                    </div>
+                    <div class="modal-title">معلومات عن COMMANDO</div>
+                </div>
+                <div class="info-box-content">
+                    <p>COMMANDO هو منصة ربح من خلال مشاهدة الإعلانات ودعوة الأصدقاء. تم تطويره ليمكن المستخدمين من تحقيق دخل إضافي بسهولة.</p>
+                    <ul>
+                        <li>مشاهدة الإعلانات: 0.10 CMD + 10 XP لكل إعلان</li>
+                        <li>دعوة الأصدقاء: 3 CMD + 50 XP لكل صديق</li>
+                        <li id="infoMinWithdrawText">سحب الأرباح: عند الوصول إلى 15 CMD</li>
+                        <li>لعبة الكومبو: 5 CMD + 30 XP لكل فوز</li>
+                        <li>نظام المستويات: اكتسب XP وارفع مستواك للحصول على مكافآت</li>
+                        <li>متوافق مع جميع الأجهزة</li>
+                        <li>مدفوعات سريعة وآمنة</li>
+                    </ul>
+                </div>
+                <button class="btn btn-secondary" onclick="closeModal('infoModal')">
+                    <svg class="icon-svg-small" viewBox="0 0 24 24">
+                        <rect x="2" y="2" width="20" height="20" rx="4" class="icon-bg"/>
+                        <path d="M8,8 L16,16 M8,16 L16,8" class="icon-shape" stroke-width="2" stroke-linecap="round" fill="none"/>
+                    </svg>
+                    إغلاق
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
